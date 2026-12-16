@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🦋 MINI CLUB | Un pequeño espacio, grandes aventuras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --pink-pastel: #ffb5d8;
+      --pink-soft: #ffe8f3;
+      --pink-deep: #f062a7;
+      --purple-pastel: #c9b6ff;
+      --purple-soft: #f2ecff;
+      --purple-deep: #8b63d9;
+      --purple-dark: #4b267d;
+      --yellow-toy: #ffd859;
+      --white: #ffffff;
+      --bg-page: #fffafd;
+      --text-main: #44315e;
+      --text-muted: #6c5b87;
+      --border: #ecdbf8;
+      --shadow: 0 12px 30px rgba(139, 99, 217, 0.12);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--purple-dark);
+      line-height: 1.25;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1140px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Stickers decorativos estilo calcomanía */
+    .sticker {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--white);
+      border: 4px solid var(--white);
+      border-radius: 50%;
+      width: 62px;
+      height: 62px;
+      font-size: 1.9rem;
+      box-shadow: 0 8px 18px rgba(139, 99, 217, 0.18), 0 0 0 2px var(--pink-pastel);
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatSticker 5s ease-in-out infinite;
+    }
+
+    .sticker.pill {
+      width: auto;
+      height: auto;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      color: var(--purple-deep);
+      gap: 6px;
+    }
+
+    .sticker.rot-l { transform: rotate(-12deg); }
+    .sticker.rot-r { transform: rotate(12deg); }
+
+    @keyframes floatSticker {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -8px; }
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink-deep), var(--purple-deep));
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(240, 98, 167, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(139, 99, 217, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--purple-deep);
+      border: 2px solid var(--purple-pastel);
+    }
+
+    .btn-secondary:hover {
+      background: var(--purple-soft);
+      transform: translateY(-2px);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--pink-soft);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+    }
+
+    .logo-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .nav-mini-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--pink-soft), var(--purple-soft));
+      border: 2px solid var(--pink-pastel);
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      box-shadow: 0 4px 10px rgba(139, 99, 217, 0.16);
+    }
+
+    .logo-text-mini {
+      color: var(--purple-deep);
+    }
+
+    .logo-text-club {
+      color: var(--pink-deep);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--pink-deep);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: var(--purple-deep);
+      cursor: pointer;
+    }
+
+    /* Portada / Hero */
+    .hero {
+      position: relative;
+      padding: 48px 0 80px;
+      background:
+        radial-gradient(circle at 12% 18%, var(--pink-soft), transparent 42%),
+        radial-gradient(circle at 88% 22%, var(--purple-soft), transparent 45%),
+        linear-gradient(180deg, #ffffff 0%, #fff6fc 100%);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .toy-logo-svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      display: block;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 8px 18px rgba(139, 99, 217, 0.18));
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border: 2px solid var(--pink-pastel);
+      color: var(--pink-deep);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 span {
+      color: var(--pink-deep);
+    }
+
+    .hero-subtitle {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.26rem;
+      color: var(--purple-deep);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.04rem;
+      margin-bottom: 24px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .highlight-chip {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      padding: 8px 15px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--purple-dark);
+      box-shadow: 0 4px 10px rgba(139, 99, 217, 0.08);
+    }
+
+    /* Tarjeta ilustración peluche y juguetes */
+    .hero-visual {
+      background: var(--white);
+      border-radius: 32px;
+      padding: 26px;
+      border: 3px solid var(--pink-soft);
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .visual-caption {
+      margin-top: 10px;
+      display: inline-block;
+      background: linear-gradient(135deg, var(--pink-soft), var(--purple-soft));
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--purple-dark);
+    }
+
+    /* Secciones generales */
+    section {
+      position: relative;
+      padding: 72px 0;
+    }
+
+    .section-soft-pink {
+      background-color: #fff6fb;
+    }
+
+    .section-soft-purple {
+      background-color: #f7f3ff;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 42px;
+    }
+
+    .section-pill {
+      display: inline-block;
+      background: var(--purple-soft);
+      color: var(--purple-deep);
+      padding: 5px 15px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.04rem;
+    }
+
+    /* Conoce MINI CLUB */
+    .about-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 16px;
+      font-size: 1.04rem;
+      color: var(--text-muted);
+    }
+
+    .about-card strong {
+      color: var(--purple-dark);
+    }
+
+    /* Misión y Visión */
+    .mv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 26px;
+      margin-top: 32px;
+    }
+
+    .mv-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--pink-pastel);
+    }
+
+    .mv-card.vision {
+      border-top-color: var(--purple-pastel);
+    }
+
+    .mv-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mv-card p {
+      color: var(--text-muted);
+    }
+
+    /* Objetivos */
+    .objectives-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .objective-item {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 2px solid var(--pink-soft);
+      box-shadow: 0 8px 20px rgba(139, 99, 217, 0.08);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .obj-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--pink-pastel), var(--purple-pastel));
+      color: var(--white);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .objective-item h4 {
+      margin-bottom: 4px;
+      font-size: 1.12rem;
+    }
+
+    .objective-item p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Servicios */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 30px 22px;
+      text-align: center;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .service-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, var(--pink-soft), var(--purple-soft));
+    }
+
+    .service-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.25rem;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Días y Horarios */
+    .schedule-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px;
+      border: 2px solid var(--purple-pastel);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .days-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .days-list li {
+      background: var(--purple-soft);
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      color: var(--purple-dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .schedule-note {
+      background: var(--pink-soft);
+      padding: 24px;
+      border-radius: 18px;
+      color: var(--text-main);
+    }
+
+    .schedule-note h4 {
+      margin-bottom: 8px;
+      color: var(--pink-deep);
+    }
+
+    /* Tarifas de Cuidado Infantil */
+    .rates-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .rate-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 30px;
+      border: 2.5px solid var(--pink-pastel);
+      box-shadow: var(--shadow);
+    }
+
+    .rate-card.family {
+      border-color: var(--purple-pastel);
+    }
+
+    .rate-card-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .rate-tag {
+      display: inline-block;
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+
+    .rate-card.family .rate-tag {
+      background: var(--purple-soft);
+      color: var(--purple-deep);
+    }
+
+    .rate-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+    }
+
+    .rate-table th,
+    .rate-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rate-table th {
+      background: linear-gradient(135deg, var(--pink-soft), var(--purple-soft));
+      color: var(--purple-dark);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+    }
+
+    .rate-table td:last-child,
+    .rate-table th:last-child {
+      text-align: right;
+    }
+
+    .rate-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .price-pill {
+      display: inline-block;
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 50px;
+    }
+
+    .rate-card.family .price-pill {
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+    }
+
+    /* Formulario Digital de Inscripción */
+    .form-wrapper {
+      background: var(--white);
+      border-radius: 28px;
+      border: 3px solid var(--pink-pastel);
+      box-shadow: var(--shadow);
+      padding: 42px;
+    }
+
+    .form-top-banner {
+      text-align: center;
+      background: linear-gradient(135deg, var(--pink-soft), var(--purple-soft));
+      padding: 24px;
+      border-radius: 20px;
+      margin-bottom: 32px;
+    }
+
+    .form-top-banner h3 {
+      font-size: 1.7rem;
+      color: var(--purple-dark);
+    }
+
+    .form-block {
+      margin-bottom: 32px;
+      padding-bottom: 26px;
+      border-bottom: 2px dashed var(--border);
+    }
+
+    .form-block:last-of-type {
+      border-bottom: none;
+    }
+
+    .block-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+      color: var(--purple-deep);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .block-badge {
+      background: linear-gradient(135deg, var(--pink-deep), var(--purple-deep));
+      color: var(--white);
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.95rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-bottom: 6px;
+      color: var(--purple-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--text-main);
+      background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--purple-deep);
+      box-shadow: 0 0 0 4px rgba(201, 182, 255, 0.35);
+    }
+
+    .radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--purple-soft);
+      padding: 10px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 700;
+      border: 2px solid transparent;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .radio-pill input {
+      width: auto;
+      accent-color: var(--pink-deep);
+    }
+
+    .radio-pill:has(input:checked) {
+      background: var(--pink-soft);
+      border-color: var(--pink-deep);
+    }
+
+    /* Tarjetas seleccionables de Tiempo de Cuidado y Precios dentro del formulario */
+    .plan-cards-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--purple-dark);
+      margin: 14px 0 8px;
+    }
+
+    .plan-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+    }
+
+    .plan-card-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 10px;
+      border-radius: 16px;
+      background: #fff9fd;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s, background-color 0.2s;
+      position: relative;
+    }
+
+    .plan-card-option:hover {
+      transform: translateY(-2px);
+      border-color: var(--purple-pastel);
+    }
+
+    .plan-card-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .plan-card-option .plan-time {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--purple-dark);
+    }
+
+    .plan-card-option .plan-price {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: var(--pink-deep);
+      margin-top: 2px;
+    }
+
+    .plan-card-option.family-option {
+      background: #f8f4ff;
+    }
+
+    .plan-card-option.family-option .plan-price {
+      color: var(--purple-deep);
+    }
+
+    .plan-card-option:has(input:checked) {
+      background: linear-gradient(135deg, var(--pink-soft), var(--purple-soft));
+      border-color: var(--pink-deep);
+      box-shadow: 0 6px 16px rgba(240, 98, 167, 0.22);
+    }
+
+    /* Tabla de tarifas por tiempo adicional dentro del formulario */
+    .tariff-box {
+      background: linear-gradient(135deg, #fff5fa, #f6f1ff);
+      border: 2px solid var(--purple-pastel);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .tariff-hero {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .tariff-price {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.2rem;
+      color: var(--pink-deep);
+    }
+
+    .tariff-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .tariff-table th,
+    .tariff-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tariff-table th {
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .tariff-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tariff-note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Checkboxes de autorizaciones */
+    .check-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fff9fd;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .check-item input {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--purple-deep);
+      flex-shrink: 0;
+    }
+
+    .whatsapp-submit-note {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .sent-confirmation {
+      display: none;
+      margin-top: 24px;
+      background: #f5fff9;
+      border: 2px solid #7dd8a5;
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .sent-confirmation.active {
+      display: block;
+    }
+
+    /* Privacidad y Contacto */
+    .privacy-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 30px;
+      border: 2px solid var(--purple-pastel);
+      box-shadow: var(--shadow);
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 44px;
+    }
+
+    .contact-banner {
+      background: linear-gradient(135deg, var(--pink-pastel), var(--purple-pastel));
+      border-radius: 28px;
+      padding: 44px 30px;
+      text-align: center;
+      color: var(--purple-dark);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-banner h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      margin-bottom: 10px;
+    }
+
+    .contact-banner p {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    footer {
+      background: var(--purple-dark);
+      color: var(--white);
+      text-align: center;
+      padding: 30px 0;
+      font-size: 0.95rem;
+    }
+
+    /* Botón flotante WhatsApp */
+    .wa-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 999;
+      background: #25d366;
+      color: #ffffff;
+      padding: 13px 20px;
+      border-radius: 50px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.05);
+    }
+
+    /* Responsive */
+    @media (max-width: 880px) {
+      .hero-grid,
+      .schedule-box,
+      .rates-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-wrapper {
+        padding: 26px 18px;
+      }
+
+      .sticker.hide-mobile {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 24px;
+        gap: 16px;
+        border-bottom: 2px solid var(--pink-soft);
+        display: none;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo-link">
+        <span class="nav-mini-badge">🧸</span>
+        <span>
+          <span class="logo-text-mini">MINI</span>
+          <span class="logo-text-club">CLUB</span>
+          🦋
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#conoce">Conócenos</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#horarios">Horarios</a></li>
+        <li><a href="#tarifas">Tarifas y Precios</a></li>
+        <li><a href="#inscripcion" class="btn btn-primary" style="padding: 9px 20px;">Inscripción</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Portada / Hero con LOGO DE JUGUETES + PELUCHE Y JUGUETES -->
+  <section class="hero">
+    <!-- Stickers decorativos de juego -->
+    <div class="sticker rot-l hide-mobile" style="top: 24px; left: 3%;">🦋</div>
+    <div class="sticker rot-r hide-mobile" style="bottom: 28px; left: 5%;">🧩</div>
+    <div class="sticker rot-l hide-mobile" style="top: 30px; right: 4%;">🎈</div>
+    <div class="sticker pill rot-r hide-mobile" style="bottom: 26px; right: 4%;">⭐ 3 a 8 años</div>
+
+    <div class="container hero-grid">
+      <div>
+        <!-- LOGO MINI CLUB CON JUGUETES (integrado directo en el código) -->
+        <svg class="toy-logo-svg" viewBox="0 0 460 285" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo MINI CLUB con juguetes - Un pequeño espacio, grandes aventuras">
+          <!-- Estrellitas -->
+          <path d="M35 66L40 77L52 78L43 86L45 98L35 92L25 98L27 86L18 78L30 77L35 66Z" fill="#FFD859" stroke="#F4B400" stroke-width="2"/>
+          <path d="M425 42L429 51L439 52L431 59L433 69L425 64L417 69L419 59L411 52L421 51L425 42Z" fill="#FFD859" stroke="#F4B400" stroke-width="2"/>
+          <path d="M164 32L167 39L175 40L169 45L171 53L164 49L157 53L159 45L153 40L161 39L164 32Z" fill="#FFD859" stroke="#F4B400" stroke-width="1.5"/>
+
+          <!-- Bloques A B C -->
+          <g transform="rotate(-10 86 48)">
+            <rect x="76" y="18" width="54" height="54" rx="12" fill="#FF8AC2" stroke="#4B267D" stroke-width="3"/>
+            <rect x="82" y="24" width="42" height="42" rx="8" fill="#FFB5D8"/>
+            <text x="103" y="55" text-anchor="middle" fill="#D93B8A" font-family="Fredoka, sans-serif" font-size="30" font-weight="700">A</text>
+          </g>
+          <g transform="rotate(-8 75 95)">
+            <rect x="52" y="68" width="52" height="52" rx="12" fill="#9E76E8" stroke="#4B267D" stroke-width="3"/>
+            <text x="78" y="104" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-size="28" font-weight="700">B</text>
+          </g>
+          <g transform="rotate(6 130 96)">
+            <rect x="106" y="68" width="50" height="50" rx="12" fill="#FFF7EB" stroke="#4B267D" stroke-width="3"/>
+            <text x="131" y="103" text-anchor="middle" fill="#F062A7" font-family="Fredoka, sans-serif" font-size="28" font-weight="700">C</text>
+          </g>
+
+          <!-- Carrito rosa de juguete -->
+          <g>
+            <path d="M168 62C176 26 202 14 232 14C258 14 274 28 282 54C294 56 300 66 300 78C300 88 292 94 282 94H174C164 94 158 86 158 76C158 68 162 64 168 62Z" fill="#FF8AC2" stroke="#4B267D" stroke-width="3"/>
+            <path d="M192 54C196 34 208 26 226 26H236L242 54H192Z" fill="#C7EEFF" stroke="#4B267D" stroke-width="2.5"/>
+            <path d="M244 26C258 26 268 36 272 54H248L244 26Z" fill="#C7EEFF" stroke="#4B267D" stroke-width="2.5"/>
+            <!-- Focos y sonrisa -->
+            <circle cx="290" cy="70" r="6" fill="#FFD859" stroke="#4B267D" stroke-width="2"/>
+            <circle cx="256" cy="74" r="6" fill="#FFD859" stroke="#4B267D" stroke-width="2"/>
+            <path d="M268 80C273 84 280 84 284 79" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <!-- Ruedas -->
+            <circle cx="192" cy="96" r="15" fill="#6F46B5" stroke="#4B267D" stroke-width="3"/>
+            <circle cx="192" cy="96" r="6" fill="#FFD859"/>
+            <circle cx="254" cy="96" r="15" fill="#6F46B5" stroke="#4B267D" stroke-width="3"/>
+            <circle cx="254" cy="96" r="6" fill="#FFD859"/>
+          </g>
+
+          <!-- Pelota pastel -->
+          <g>
+            <circle cx="332" cy="58" r="40" fill="#FFF7FB" stroke="#4B267D" stroke-width="3"/>
+            <path d="M332 18C352 24 366 40 370 58C354 58 340 50 332 36Z" fill="#C9B6FF"/>
+            <path d="M332 18C312 24 298 40 294 58C310 58 324 50 332 36Z" fill="#FF98C9"/>
+            <path d="M294 58C298 78 314 94 332 98C332 82 324 68 310 58Z" fill="#C9B6FF"/>
+            <path d="M370 58C366 78 350 94 332 98C332 82 340 68 354 58Z" fill="#FF98C9"/>
+            <circle cx="338" cy="40" r="8" fill="#FFD859" stroke="#4B267D" stroke-width="2"/>
+          </g>
+
+          <!-- Torre de aros de colores -->
+          <g>
+            <ellipse cx="382" cy="110" rx="34" ry="12" fill="#9E76E8" stroke="#4B267D" stroke-width="2.5"/>
+            <ellipse cx="382" cy="96" rx="28" ry="10" fill="#FF7AB8" stroke="#4B267D" stroke-width="2.5"/>
+            <ellipse cx="382" cy="82" rx="22" ry="9" fill="#FFD859" stroke="#4B267D" stroke-width="2.5"/>
+            <ellipse cx="382" cy="68" rx="16" ry="8" fill="#B99AFF" stroke="#4B267D" stroke-width="2.5"/>
+            <circle cx="382" cy="54" r="10" fill="#9E76E8" stroke="#4B267D" stroke-width="2.5"/>
+          </g>
+
+          <!-- Piezas de rompecabezas -->
+          <rect x="24" y="114" width="38" height="32" rx="8" transform="rotate(-22 24 114)" fill="#B895FF" stroke="#4B267D" stroke-width="2.5"/>
+          <rect x="404" y="122" width="36" height="30" rx="8" transform="rotate(18 404 122)" fill="#FF8AC2" stroke="#4B267D" stroke-width="2.5"/>
+
+          <!-- Gotitas decorativas a los lados -->
+          <ellipse cx="64" cy="182" rx="22" ry="9" transform="rotate(-12 64 182)" fill="#FF94C8" stroke="#4B267D" stroke-width="2.5"/>
+          <ellipse cx="78" cy="160" rx="18" ry="8" transform="rotate(-30 78 160)" fill="#B895FF" stroke="#4B267D" stroke-width="2.5"/>
+          <ellipse cx="74" cy="204" rx="18" ry="8" transform="rotate(15 74 204)" fill="#B895FF" stroke="#4B267D" stroke-width="2.5"/>
+
+          <ellipse cx="396" cy="182" rx="22" ry="9" transform="rotate(12 396 182)" fill="#FF94C8" stroke="#4B267D" stroke-width="2.5"/>
+          <ellipse cx="382" cy="160" rx="18" ry="8" transform="rotate(30 382 160)" fill="#B895FF" stroke="#4B267D" stroke-width="2.5"/>
+          <ellipse cx="386" cy="204" rx="18" ry="8" transform="rotate(-15 386 204)" fill="#B895FF" stroke="#4B267D" stroke-width="2.5"/>
+
+          <!-- Letras MINI (Morado pastel con contorno blanco y morado oscuro) -->
+          <text x="230" y="156" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="68" font-weight="700" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round">MINI</text>
+          <text x="230" y="156" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="68" font-weight="700" fill="#C49CFF" stroke="#4B267D" stroke-width="5" stroke-linejoin="round">MINI</text>
+          <!-- Corazón rosa en la i -->
+          <path d="M294 103C294 99 299 97 302 101C305 97 310 99 310 103C310 108 302 113 302 113C302 113 294 108 294 103Z" fill="#FF7AB8" stroke="#FFFFFF" stroke-width="2.5"/>
+
+          <!-- Letras CLUB (Rosa pastel con contorno blanco y morado oscuro) -->
+          <text x="230" y="218" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="68" font-weight="700" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round">CLUB</text>
+          <text x="230" y="218" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="68" font-weight="700" fill="#FF94C8" stroke="#4B267D" stroke-width="5" stroke-linejoin="round">CLUB</text>
+
+          <!-- Listón inferior -->
+          <path d="M52 232C160 220 300 220 408 232L394 252L408 270C300 258 160 258 52 270L66 252L52 232Z" fill="#C9B6FF" stroke="#4B267D" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M62 236C162 225 298 225 398 236" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="6 5"/>
+          <path d="M62 266C162 255 298 255 398 266" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="230" y="253" text-anchor="middle" fill="#4B267D" font-family="Fredoka, sans-serif" font-size="16" font-weight="600">💗  Un pequeño espacio, grandes aventuras.  💗</text>
+        </svg>
+
+        <span class="hero-badge">🦋 CUIDADO INFANTIL DE FINES DE SEMANA</span>
+        <h1>¡Bienvenidos a <span>MINI CLUB</span>!</h1>
+        <div class="hero-subtitle">Tú tienes tus diligencias, nosotros cuidamos sus aventuras. 💜</div>
+        <p>
+          Un espacio pensado para que puedas realizar tus compromisos con tranquilidad,
+          mientras tus pequeños disfrutan de un ambiente seguro, recreativo y acogedor.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#inscripcion" class="btn btn-primary">📝 Ir al formulario de inscripción</a>
+          <a href="#tarifas" class="btn btn-secondary">💰 Ver tarifas y precios</a>
+        </div>
+
+        <div class="hero-highlights">
+          <span class="highlight-chip">🧸 Sábados y domingos</span>
+          <span class="highlight-chip">🎨 Niños de 3 a 8 años</span>
+          <span class="highlight-chip">💜 Desde RD$200 la hora</span>
+        </div>
+      </div>
+
+      <!-- Ilustración de Peluche y Juguetes en portada -->
+      <div class="hero-visual">
+        <svg class="hero-svg" viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="210" cy="175" r="142" fill="#FFF0F7"/>
+          <circle cx="330" cy="70" r="24" fill="#E9DFFF"/>
+          <circle cx="75" cy="95" r="18" fill="#FFD6EA"/>
+
+          <ellipse cx="105" cy="78" rx="14" ry="10" transform="rotate(-25 105 78)" fill="#C9B6FF"/>
+          <ellipse cx="127" cy="78" rx="14" ry="10" transform="rotate(25 127 78)" fill="#FFB5D8"/>
+          <rect x="114" y="70" width="4" height="20" rx="2" fill="#4B267D"/>
+
+          <path d="M312 115L316 124L325 125L318 131L320 140L312 135L304 140L306 131L299 125L308 124L312 115Z" fill="#FFD859"/>
+          <path d="M76 190L79 197L86 198L81 203L82 210L76 206L70 210L71 203L66 198L73 197L76 190Z" fill="#FFD859"/>
+
+          <!-- PELUCHE -->
+          <circle cx="164" cy="108" r="22" fill="#E6B89C"/>
+          <circle cx="164" cy="108" r="12" fill="#FFB5D8"/>
+          <circle cx="256" cy="108" r="22" fill="#E6B89C"/>
+          <circle cx="256" cy="108" r="12" fill="#FFB5D8"/>
+
+          <ellipse cx="210" cy="230" rx="54" ry="58" fill="#E6B89C"/>
+          <ellipse cx="210" cy="234" rx="34" ry="38" fill="#FFE6F2"/>
+
+          <ellipse cx="152" cy="218" rx="22" ry="16" transform="rotate(-25 152 218)" fill="#E6B89C"/>
+          <ellipse cx="268" cy="218" rx="22" ry="16" transform="rotate(25 268 218)" fill="#E6B89C"/>
+
+          <ellipse cx="174" cy="278" rx="24" ry="18" fill="#E6B89C"/>
+          <ellipse cx="174" cy="278" rx="13" ry="9" fill="#FFB5D8"/>
+          <ellipse cx="246" cy="278" rx="24" ry="18" fill="#E6B89C"/>
+          <ellipse cx="246" cy="278" rx="13" ry="9" fill="#FFB5D8"/>
+
+          <circle cx="210" cy="148" r="50" fill="#E6B89C"/>
+          <ellipse cx="210" cy="160" rx="22" ry="16" fill="#FFF5EA"/>
+          <ellipse cx="210" cy="154" rx="8" ry="5" fill="#4B267D"/>
+          <path d="M202 164C206 168 214 168 218 164" stroke="#4B267D" stroke-width="3" stroke-linecap="round"/>
+
+          <circle cx="190" cy="140" r="5" fill="#4B267D"/>
+          <circle cx="230" cy="140" r="5" fill="#4B267D"/>
+          <circle cx="180" cy="154" r="7" fill="#FFB5D8" opacity="0.7"/>
+          <circle cx="240" cy="154" r="7" fill="#FFB5D8" opacity="0.7"/>
+
+          <path d="M196 196L210 204L196 212V196Z" fill="#8B63D9"/>
+          <path d="M224 196L210 204L224 212V196Z" fill="#8B63D9"/>
+          <circle cx="210" cy="204" r="5" fill="#F062A7"/>
+
+          <!-- JUGUETES -->
+          <rect x="66" y="246" width="44" height="44" rx="10" fill="#C9B6FF" stroke="#FFFFFF" stroke-width="3"/>
+          <text x="88" y="275" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-size="20" font-weight="700">B</text>
+          <rect x="112" y="246" width="44" height="44" rx="10" fill="#FFF5EA" stroke="#FFFFFF" stroke-width="3"/>
+          <text x="134" y="275" text-anchor="middle" fill="#F062A7" font-family="Fredoka, sans-serif" font-size="20" font-weight="700">C</text>
+          <rect x="89" y="202" width="44" height="44" rx="10" fill="#FFB5D8" stroke="#FFFFFF" stroke-width="3"/>
+          <text x="111" y="231" text-anchor="middle" fill="#F062A7" font-family="Fredoka, sans-serif" font-size="20" font-weight="700">A</text>
+
+          <circle cx="326" cy="260" r="32" fill="#FFB5D8" stroke="#FFFFFF" stroke-width="3"/>
+          <path d="M300 242C314 252 338 252 352 242" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+          <path d="M326 228C316 248 316 272 326 292" stroke="#C9B6FF" stroke-width="5" stroke-linecap="round"/>
+
+          <rect x="336" y="198" width="44" height="12" rx="6" fill="#8B63D9"/>
+          <rect x="340" y="185" width="36" height="12" rx="6" fill="#F062A7"/>
+          <rect x="344" y="172" width="28" height="12" rx="6" fill="#FFD859"/>
+          <circle cx="358" cy="162" r="8" fill="#C9B6FF"/>
+        </svg>
+
+        <span class="visual-caption">🧸 Peluche, juguetes y mucha diversión segura</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Conoce MINI CLUB + 2. Misión + 3. Visión -->
+  <section id="conoce" class="section-soft-purple">
+    <div class="sticker rot-r hide-mobile" style="top: 26px; left: 4%;">🧸</div>
+    <div class="sticker rot-l hide-mobile" style="bottom: 26px; right: 4%;">🎨</div>
+
+    <div class="container">
+      <div class="section-header">
+        <span class="section-pill">1. Conoce MINI CLUB</span>
+        <h2>¿Quiénes somos?</h2>
+        <p>Un lugar diseñado con amor para cuidar y entretener a los más pequeños.</p>
+      </div>
+
+      <div class="about-card">
+        <p>
+          <strong>MINI CLUB</strong> es un espacio de cuidado infantil creado para brindar a los niños un ambiente
+          seguro, acogedor, divertido y lleno de oportunidades para aprender y descubrir nuevas experiencias.
+        </p>
+        <p>
+          Nacemos con el propósito de apoyar a los padres, madres y tutores que, por motivos de trabajo,
+          diligencias, compromisos personales, citas médicas u otras responsabilidades, necesitan disponer de
+          algunas horas para realizar sus actividades con tranquilidad, sabiendo que sus pequeños se encuentran
+          en un lugar seguro y atendido.
+        </p>
+        <p>
+          Ofrecemos una alternativa de cuidado infantil durante los <strong>fines de semana</strong>, permitiendo
+          que las familias puedan dejar a sus hijos por las horas que necesiten, mediante coordinación previa y
+          de acuerdo con nuestra disponibilidad.
+        </p>
+        <p>
+          Estamos dirigidos a niños de <strong>3 a 8 años</strong>. Queremos que cada estancia sea una experiencia
+          agradable, donde puedan jugar, crear, compartir, aprender y disfrutar de actividades apropiadas para su edad.
+        </p>
+      </div>
+
+      <div class="mv-grid">
+        <div class="mv-card">
+          <h3><span>🌸</span> 2. Nuestra misión</h3>
+          <p>
+            Ofrecer un servicio de cuidado infantil durante los fines de semana, proporcionando atención
+            responsable, cariño y un ambiente organizado, donde los niños puedan disfrutar de actividades
+            apropiadas para su edad, desarrollar sus habilidades y sentirse acompañados.
+          </p>
+        </div>
+
+        <div class="mv-card vision">
+          <h3><span>🦋</span> 3. Nuestra visión</h3>
+          <p>
+            Convertirnos en un espacio de referencia para las familias que buscan una alternativa de cuidado
+            infantil confiable, cercana y de calidad, destacándonos por nuestro compromiso, responsabilidad
+            y dedicación al bienestar de cada niño.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Nuestros Objetivos -->
+  <section id="objetivos">
+    <div class="sticker rot-l hide-mobile" style="top: 30px; right: 5%;">🎲</div>
+    <div class="sticker rot-r hide-mobile" style="bottom: 24px; left: 5%;">🖍️</div>
+
+    <div class="container">
+      <div class="section-header">
+        <span class="section-pill">4. Nuestros objetivos</span>
+        <h2>Lo que buscamos en cada aventura</h2>
+      </div>
+
+      <div class="objectives-grid">
+        <div class="objective-item">
+          <div class="obj-num">1</div>
+          <div>
+            <h4>Seguridad y bienestar</h4>
+            <p>Ofrecer un entorno organizado y supervisado.</p>
+          </div>
+        </div>
+
+        <div class="objective-item">
+          <div class="obj-num">2</div>
+          <div>
+            <h4>Aprendizaje</h4>
+            <p>Estimular la creatividad, imaginación y curiosidad.</p>
+          </div>
+        </div>
+
+        <div class="objective-item">
+          <div class="obj-num">3</div>
+          <div>
+            <h4>Socialización</h4>
+            <p>Fomentar la convivencia y comunicación.</p>
+          </div>
+        </div>
+
+        <div class="objective-item">
+          <div class="obj-num">4</div>
+          <div>
+            <h4>Desarrollo</h4>
+            <p>Fortalecer la autonomía y confianza.</p>
+          </div>
+        </div>
+
+        <div class="objective-item">
+          <div class="obj-num">5</div>
+          <div>
+            <h4>Atención personalizada</h4>
+            <p>Reconocer las necesidades de cada niño.</p>
+          </div>
+        </div>
+
+        <div class="objective-item">
+          <div class="obj-num">6</div>
+          <div>
+            <h4>Apoyo familiar</h4>
+            <p>Ofrecer una alternativa de cuidado para que los padres puedan cumplir sus compromisos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Nuestros Servicios -->
+  <section id="servicios" class="section-soft-pink">
+    <div class="sticker rot-r hide-mobile" style="top: 24px; left: 4%;">🪁</div>
+    <div class="sticker rot-l hide-mobile" style="bottom: 24px; right: 4%;">🎀</div>
+
+    <div class="container">
+      <div class="section-header">
+        <span class="section-pill">5. Nuestros servicios</span>
+        <h2>Diversión y cuidado en cada momento</h2>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🧩</div>
+          <h3>Juegos recreativos</h3>
+          <p>Momentos de diversión y convivencia.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🎨</div>
+          <h3>Actividades creativas</h3>
+          <p>Arte, pintura y manualidades.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🍓</div>
+          <h3>Alimentación</h3>
+          <p>Desayuno, almuerzo y merienda.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">📚</div>
+          <h3>Aprendizaje</h3>
+          <p>Cuentos y actividades educativas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Días y Horarios -->
+  <section id="horarios">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-pill">6. Días y horarios</span>
+        <h2>Disponibilidad de fines de semana</h2>
+      </div>
+
+      <div class="schedule-box">
+        <ul class="days-list">
+          <li><span>🌸</span> Sábados</li>
+          <li><span>🦋</span> Domingos</li>
+          <li><span>💜</span> Servicio por ambos días</li>
+          <li><span>⏰</span> Horarios acordados según las necesidades de las familias y la disponibilidad de MINI CLUB</li>
+        </ul>
+
+        <div class="schedule-note">
+          <h4>📌 Coordinación previa</h4>
+          <p>
+            La entrada y salida se coordinan previamente. El servicio está sujeto a disponibilidad y al
+            horario máximo de atención.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARIFAS DE CUIDADO INFANTIL -->
+  <section id="tarifas" class="section-soft-pink">
+    <div class="sticker rot-l hide-mobile" style="top: 28px; left: 4%;">💖</div>
+    <div class="sticker rot-r hide-mobile" style="bottom: 28px; right: 4%;">🚗</div>
+
+    <div class="container">
+      <div class="section-header">
+        <span class="section-pill">TARIFAS DE CUIDADO INFANTIL</span>
+        <h2>Tiempo de cuidado y precios</h2>
+        <p>Consulta nuestras tarifas normales por horas de fin de semana y los paquetes especiales para hermanos.</p>
+      </div>
+
+      <div class="rates-grid">
+        <!-- Servicio de fines de semana -->
+        <div class="rate-card">
+          <div class="rate-card-header">
+            <span class="rate-tag">⏰ Servicio de fines de semana</span>
+            <h3>Tarifas por tiempo de cuidado</h3>
+          </div>
+
+          <table class="rate-table">
+            <thead>
+              <tr>
+                <th>Tiempo de cuidado</th>
+                <th>Precio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1 hora</td>
+                <td><span class="price-pill">RD$200</span></td>
+              </tr>
+              <tr>
+                <td>2 horas</td>
+                <td><span class="price-pill">RD$350</span></td>
+              </tr>
+              <tr>
+                <td>3 horas</td>
+                <td><span class="price-pill">RD$500</span></td>
+              </tr>
+              <tr>
+                <td>4 horas</td>
+                <td><span class="price-pill">RD$650</span></td>
+              </tr>
+              <tr>
+                <td>5 horas</td>
+                <td><span class="price-pill">RD$800</span></td>
+              </tr>
+              <tr>
+                <td>6 horas</td>
+                <td><span class="price-pill">RD$950</span></td>
+              </tr>
+              <tr>
+                <td>8 horas</td>
+                <td><span class="price-pill">RD$1,200</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Paquetes especiales -->
+        <div class="rate-card family">
+          <div class="rate-card-header">
+            <span class="rate-tag">👨‍👩‍👧‍👦 Paquetes especiales</span>
+            <h3>Precios familiares para hermanos</h3>
+          </div>
+
+          <table class="rate-table">
+            <thead>
+              <tr>
+                <th>Cantidad de niños</th>
+                <th>Precio familiar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2 hermanos</td>
+                <td><span class="price-pill">RD$1,200</span></td>
+              </tr>
+              <tr>
+                <td>3 hermanos</td>
+                <td><span class="price-pill">RD$1,700</span></td>
+              </tr>
+              <tr>
+                <td>4 hermanos</td>
+                <td><span class="price-pill">RD$2,200</span></td>
+              </tr>
+              <tr>
+                <td>5 hermanos</td>
+                <td><span class="price-pill">RD$2,700</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top: 22px; background: var(--purple-soft); padding: 18px; border-radius: 16px; text-align: center;">
+            <p style="font-weight: 700; color: var(--purple-dark); margin-bottom: 12px;">
+              ✨ Elige tu tiempo de cuidado o paquete familiar directamente abajo en el formulario.
+            </p>
+            <a href="#inscripcion" class="btn btn-primary" style="padding: 10px 22px; font-size: 0.95rem;">
+              Ir a inscribir ahora
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formulario Digital de Inscripción -->
+  <section id="inscripcion" class="section-soft-purple">
+    <div class="sticker rot-l hide-mobile" style="top: 32px; left: 3%;">📝</div>
+    <div class="sticker rot-r hide-mobile" style="top: 40px; right: 3%;">🧸</div>
+    <div class="sticker rot-r hide-mobile" style="bottom: 40px; left: 3%;">⭐</div>
+    <div class="sticker rot-l hide-mobile" style="bottom: 40px; right: 3%;">🦋</div>
+
+    <div class="container">
+      <div class="section-header">
+        <span class="section-pill">Formulario digital de inscripción</span>
+        <h2>🦋 MINI CLUB — Solicitud de Inscripción</h2>
+        <p>Completa los datos para solicitar el servicio. Al enviar, toda la información llegará directamente al WhatsApp 829-446-9069.</p>
+      </div>
+
+      <div class="form-wrapper">
+        <div class="form-top-banner">
+          <h3>🦋 MINI CLUB — Formulario de inscripción</h3>
+          <p>Un pequeño espacio, grandes aventuras. ✨</p>
+        </div>
+
+        <form id="inscriptionForm">
+          <!-- 1. Datos del niño o niña -->
+          <div class="form-block">
+            <div class="block-title"><span class="block-badge">1</span> Datos del niño o niña</div>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="childName">Nombre completo *</label>
+                <input type="text" id="childName" placeholder="Nombre y apellidos del niño o niña" required />
+              </div>
+
+              <div class="form-group">
+                <label for="childBirth">Fecha de nacimiento *</label>
+                <input type="date" id="childBirth" required />
+              </div>
+
+              <div class="form-group">
+                <label for="childAge">Edad (3 a 8 años) *</label>
+                <input type="number" id="childAge" min="3" max="8" placeholder="Ej. 5" required />
+              </div>
+
+              <div class="form-group full">
+                <label for="childAddress">Dirección *</label>
+                <input type="text" id="childAddress" placeholder="Sector, calle y número de casa" required />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Datos del padre, madre o tutor -->
+          <div class="form-block">
+            <div class="block-title"><span class="block-badge">2</span> Datos del padre, madre o tutor</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="tutorName">Nombre completo *</label>
+                <input type="text" id="tutorName" placeholder="Nombre del responsable" required />
+              </div>
+
+              <div class="form-group">
+                <label for="tutorId">Cédula *</label>
+                <input type="text" id="tutorId" placeholder="000-0000000-0" required />
+              </div>
+
+              <div class="form-group">
+                <label for="tutorPhone">Teléfono principal *</label>
+                <input type="tel" id="tutorPhone" placeholder="809 / 829 / 849..." required />
+              </div>
+
+              <div class="form-group">
+                <label for="tutorEmail">Correo electrónico *</label>
+                <input type="email" id="tutorEmail" placeholder="correo@ejemplo.com" required />
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Personas autorizadas -->
+          <div class="form-block">
+            <div class="block-title"><span class="block-badge">3</span> Personas autorizadas para recoger al niño</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="authPerson1">Persona autorizada 1 (Nombre y teléfono) *</label>
+                <input type="text" id="authPerson1" placeholder="Ej. Laura Gómez - 809-555-1234" required />
+              </div>
+
+              <div class="form-group">
+                <label for="authPerson2">Persona autorizada 2 (Opcional)</label>
+                <input type="text" id="authPerson2" placeholder="Nombre y teléfono" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Salud y alimentación -->
+          <div class="form-block">
+            <div class="block-title"><span class="block-badge">4</span> Información de salud y alimentación</div>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label>¿Tiene alergias? *</label>
+                <div class="radio-row">
+                  <label class="radio-pill">
+                    <input type="radio" name="hasAllergies" value="Sí" required /> Sí
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="hasAllergies" value="No" checked required /> No
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group full">
+                <label for="allergiesDetail">Especifica cuáles, si corresponde</label>
+                <input type="text" id="allergiesDetail" placeholder="Ej. Alergia al maní, lactosa, polvo..." />
+              </div>
+
+              <div class="form-group">
+                <label for="healthCondition">¿Tiene alguna condición de salud o toma medicamentos?</label>
+                <textarea id="healthCondition" rows="2" placeholder="Indica si aplica o escribe 'Ninguna'"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="forbiddenFood">Alimentos que no debe consumir</label>
+                <textarea id="forbiddenFood" rows="2" placeholder="Indica si aplica o escribe 'Ninguno'"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Servicio solicitado (CON TIEMPO DE CUIDADO Y PRECIOS VISIBLES) -->
+          <div class="form-block">
+            <div class="block-title"><span class="block-badge">5</span> Servicio solicitado, tiempo de cuidado y precios</div>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label>Selecciona los días que necesitas: *</label>
+                <div class="radio-row">
+                  <label class="radio-pill">
+                    <input type="radio" name="serviceDays" value="Sábado" required /> Sábado
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="serviceDays" value="Domingo" required /> Domingo
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="serviceDays" value="Ambos días (sábado y domingo)" required /> Ambos días (sábado y domingo)
+                  </label>
+                </div>
+              </div>
+
+              <!-- Tarjetas visibles de Tiempo de cuidado y Precio -->
+              <div class="form-group full">
+                <label>Elige el tiempo de cuidado o paquete especial: *</label>
+
+                <div class="plan-cards-title">⏰ Servicio de fines de semana (Tiempo de cuidado / Precio)</div>
+                <div class="plan-cards-grid">
+                  <label class="plan-card-option">
+                    <input type="radio" name="selectedPlan" value="1 hora — RD$200" required />
+                    <span class="plan-time">1 hora</span>
+                    <span class="plan-price">RD$200</span>
+                  </label>
+                  <label class="plan-card-option">
+                    <input type="radio" name="selectedPlan" value="2 horas — RD$350" required />
+                    <span class="plan-time">2 horas</span>
+                    <span class="plan-price">RD$350</span>
+                  </label>
+                  <label class="plan-card-option">
+                    <input type="radio" name="selectedPlan" value="3 horas — RD$500" required />
+                    <span class="plan-time">3 horas</span>
+                    <span class="plan-price">RD$500</span>
+                  </label>
+                  <label class="plan-card-option">
+                    <input type="radio" name="selectedPlan" value="4 horas — RD$650" required />
+                    <span class="plan-time">4 horas</span>
+                    <span class="plan-price">RD$650</span>
+                  </label>
+                  <label class="plan-card-option">
+                    <input type="radio" name="selectedPlan" value="5 horas — RD$800" required />
+                    <span class="plan-time">5 horas</span>
+                    <span class="plan-price">RD$800</span>
+                  </label>
+                  <label class="plan-card-option">
+                    <input type="radio" name="selectedPlan" value="6 horas — RD$950" required />
+                    <span class="plan-time">6 horas</span>
+                    <span class="plan-price">RD$950</span>
+                  </label>
+                  <label class="plan-card-option">
+                    <input type="radio" name="selectedPlan" value="8 horas — RD$1,200" required />
+                    <span class="plan-time">8 horas</span>
+                    <span class="plan-price">RD$1,200</span>
+                  </label>
+                </div>
+
+                <div class="plan-cards-title">👨‍👩‍👧‍👦 Paquetes especiales (Cantidad de niños / Precio familiar)</div>
+                <div class="plan-cards-grid">
+                  <label class="plan-card-option family-option">
+                    <input type="radio" name="selectedPlan" value="Paquete especial: 2 hermanos — RD$1,200" required />
+                    <span class="plan-time">2 hermanos</span>
+                    <span class="plan-price">RD$1,200</span>
+                  </label>
+                  <label class="plan-card-option family-option">
+                    <input type="radio" name="selectedPlan" value="Paquete especial: 3 hermanos — RD$1,700" required />
+                    <span class="plan-time">3 hermanos</span>
+                    <span class="plan-price">RD$1,700</span>
+                  </label>
+                  <label class="plan-card-option family-option">
+                    <input type="radio" name="selectedPlan" value="Paquete especial: 4 hermanos — RD$2,200" required />
+                    <span class="plan-time">4 hermanos</span>
+                    <span class="plan-price">RD$2,200</span>
+                  </label>
+                  <label class="plan-card-option family-option">
+                    <input type="radio" name="selectedPlan" value="Paquete especial: 5 hermanos — RD$2,700" required />
+                    <span class="plan-time">5 hermanos</span>
+                    <span class="plan-price">RD$2,700</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="entryTime">Hora de entrada *</label>
+                <input type="time" id="entryTime" required />
+              </div>
+
+              <div class="form-group">
+                <label for="exitTime">Hora acordada de salida *</label>
+                <input type="time" id="exitTime" required />
+              </div>
+            </div>
+            <p style="margin-top: 10px; color: var(--text-muted); font-size: 0.92rem;">
+              Los horarios se coordinan previamente según la disponibilidad.
+            </p>
+          </div>
+
+          <!-- 6. Tarifas por tiempo adicional -->
+          <div class="form-block">
+            <div class="block-title"><span class="block-badge">6</span> Tarifas por tiempo adicional</div>
+            <div class="tariff-box">
+              <div class="tariff-hero">
+                <div class="tariff-price">RD$150</div>
+                <strong>Por cada 30 minutos adicionales</strong>
+              </div>
+
+              <table class="tariff-table">
+                <thead>
+                  <tr>
+                    <th>Tiempo de retraso</th>
+                    <th>Cargo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Hasta 15 minutos</td>
+                    <td><strong>Gratis</strong></td>
+                  </tr>
+                  <tr>
+                    <td>30 minutos</td>
+                    <td><strong>RD$150</strong></td>
+                  </tr>
+                  <tr>
+                    <td>1 hora</td>
+                    <td><strong>RD$300</strong></td>
+                  </tr>
+                  <tr>
+                    <td>1 hora y 30 minutos</td>
+                    <td><strong>RD$450</strong></td>
+                  </tr>
+                  <tr>
+                    <td>2 horas</td>
+                    <td><strong>RD$600</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <p class="tariff-note">
+                Los 15 minutos de cortesía se cuentan después de la hora acordada. Los retrasos posteriores
+                se cobran por cada bloque de 30 minutos, sujeto a disponibilidad y al horario máximo de atención.
+              </p>
+            </div>
+          </div>
+
+          <!-- 7. Preferencias y comportamiento -->
+          <div class="form-block">
+            <div class="block-title"><span class="block-badge">7</span> Preferencias y comportamiento</div>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="favActivities">Actividades favoritas</label>
+                <input type="text" id="favActivities" placeholder="Ej. Pintar, armar bloques, escuchar cuentos..." />
+              </div>
+
+              <div class="form-group">
+                <label for="fears">¿Hay algo que le produzca miedo o incomodidad?</label>
+                <textarea id="fears" rows="2" placeholder="Ej. Ruidos fuertes, oscuridad..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="sadReaction">¿Cómo suele reaccionar cuando está triste?</label>
+                <textarea id="sadReaction" rows="2" placeholder="Ej. Busca abrazos, prefiere estar tranquilo..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8. Autorizaciones -->
+          <div class="form-block">
+            <div class="block-title"><span class="block-badge">8</span> Autorizaciones</div>
+            <div class="check-list">
+              <label class="check-item">
+                <input type="checkbox" id="authCare" required />
+                <span>Autorizo el cuidado de mi hijo/a durante el horario contratado. *</span>
+              </label>
+
+              <label class="check-item">
+                <input type="checkbox" id="authEmergency" required />
+                <span>Autorizo que se contacte a los servicios de emergencia si fuera necesario. *</span>
+              </label>
+
+              <label class="check-item">
+                <input type="checkbox" id="authPhotos" />
+                <span>Autorizo el uso de fotografías de mi hijo/a para los fines indicados por MINI CLUB. (Opcional)</span>
+              </label>
+
+              <label class="check-item">
+                <input type="checkbox" id="authPolicy" required />
+                <span><strong>Política de retrasos:</strong> He leído y acepto la política de retrasos y cargos adicionales. *</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 9. Declaración del responsable -->
+          <div class="form-block">
+            <div class="block-title"><span class="block-badge">9</span> Declaración del responsable</div>
+            <p style="color: var(--text-muted); margin-bottom: 16px;">
+              Declaro que la información proporcionada es correcta y me comprometo a cumplir las normas y
+              horarios establecidos por MINI CLUB.
+            </p>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="signatureName">Nombre del padre, madre o tutor *</label>
+                <input type="text" id="signatureName" placeholder="Firma con tu nombre completo" required />
+              </div>
+
+              <div class="form-group">
+                <label for="signatureDate">Fecha *</label>
+                <input type="date" id="signatureDate" required />
+              </div>
+            </div>
+
+            <label class="check-item" style="margin-top: 16px;">
+              <input type="checkbox" id="confirmAll" required />
+              <span>Confirmo que he revisado la información y las autorizaciones anteriores. *</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 16px;">
+            📲 ENVIAR INSCRIPCIÓN POR WHATSAPP
+          </button>
+          <p class="whatsapp-submit-note">
+            Al presionar enviar, se abrirá WhatsApp automáticamente hacia el número <strong>829-446-9069</strong> con toda la ficha llena.
+          </p>
+        </form>
+
+        <!-- Mensaje de confirmación después de enviar -->
+        <div id="sentConfirmation" class="sent-confirmation">
+          <h3>🦋 ¡Inscripción lista para WhatsApp!</h3>
+          <p style="margin: 10px 0 18px;">
+            Si WhatsApp no se abrió automáticamente, haz clic en el botón de abajo para enviar la inscripción completa a <strong>MINI CLUB (829-446-9069)</strong>.
+          </p>
+          <a id="manualWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Abrir WhatsApp ahora
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacidad y Contacto -->
+  <section id="contacto">
+    <div class="container">
+      <div class="privacy-card">
+        <span class="section-pill">🔒 Privacidad y seguridad</span>
+        <h3 style="margin-bottom: 10px;">Cuidamos los datos de tu familia</h3>
+        <p style="color: var(--text-muted);">
+          La información de los menores, especialmente los datos de salud, estará protegida mediante
+          acceso restringido. Las fotografías tendrán autorización independiente y opcional.
+        </p>
+      </div>
+
+      <div class="contact-banner">
+        <h2>MINI CLUB 🦋</h2>
+        <p>¡Estamos felices de recibir a tus pequeños!</p>
+        <p style="font-weight: 600; font-size: 1rem;">Un pequeño espacio, grandes aventuras. • WhatsApp: 829-446-9069</p>
+        <a href="https://wa.me/18294469069?text=Hola%20MINI%20CLUB%20%F0%9F%A6%8B%2C%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20cuidado%20infantil." target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          💬 Escribir por WhatsApp (829-446-9069)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p><strong>🦋 MINI CLUB</strong> — Un pequeño espacio, grandes aventuras. 💜</p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a
+    href="https://wa.me/18294469069?text=Hola%20MINI%20CLUB%20%F0%9F%A6%8B%2C%20quiero%20informaci%C3%B3n."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-float"
+  >
+    💬 WhatsApp MINI CLUB
+  </a>
+
+  <script>
+    // Menú móvil
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('active'));
+    });
+
+    // Colocar fecha de hoy por defecto en la firma
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('signatureDate').value = today;
+
+    // Calcular edad automáticamente al elegir fecha de nacimiento
+    const childBirth = document.getElementById('childBirth');
+    const childAge = document.getElementById('childAge');
+
+    childBirth.addEventListener('change', () => {
+      if (!childBirth.value) return;
+      const birth = new Date(childBirth.value);
+      const now = new Date();
+      let age = now.getFullYear() - birth.getFullYear();
+      const m = now.getMonth() - birth.getMonth();
+      if (m < 0 || (m === 0 && now.getDate() < birth.getDate())) {
+        age--;
+      }
+      if (age >= 0) {
+        childAge.value = age;
+      }
+    });
+
+    // Envío completo del formulario hacia WhatsApp 829-446-9069
+    const inscriptionForm = document.getElementById('inscriptionForm');
+    const sentConfirmation = document.getElementById('sentConfirmation');
+    const manualWhatsappLink = document.getElementById('manualWhatsappLink');
+
+    inscriptionForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const whatsappNumber = '18294469069';
+
+      const childName = document.getElementById('childName').value.trim();
+      const birthDate = document.getElementById('childBirth').value;
+      const age = document.getElementById('childAge').value;
+      const address = document.getElementById('childAddress').value.trim();
+
+      const tutorName = document.getElementById('tutorName').value.trim();
+      const tutorId = document.getElementById('tutorId').value.trim();
+      const tutorPhone = document.getElementById('tutorPhone').value.trim();
+      const tutorEmail = document.getElementById('tutorEmail').value.trim();
+
+      const authPerson1 = document.getElementById('authPerson1').value.trim();
+      const authPerson2 = document.getElementById('authPerson2').value.trim() || 'No especificada';
+
+      const hasAllergies = document.querySelector('input[name="hasAllergies"]:checked')?.value || 'No';
+      const allergiesDetail = document.getElementById('allergiesDetail').value.trim() || 'Ninguna';
+      const healthCondition = document.getElementById('healthCondition').value.trim() || 'Ninguna';
+      const forbiddenFood = document.getElementById('forbiddenFood').value.trim() || 'Ninguno';
+
+      const serviceDays = document.querySelector('input[name="serviceDays"]:checked')?.value || '';
+      const selectedPlan = document.querySelector('input[name="selectedPlan"]:checked')?.value || '';
+      const entryTime = document.getElementById('entryTime').value;
+      const exitTime = document.getElementById('exitTime').value;
+
+      const favActivities = document.getElementById('favActivities').value.trim() || 'No especificadas';
+      const fears = document.getElementById('fears').value.trim() || 'Ninguno';
+      const sadReaction = document.getElementById('sadReaction').value.trim() || 'No especificado';
+
+      const authPhotos = document.getElementById('authPhotos').checked ? 'Sí autorizo' : 'No autorizo';
+      const signatureName = document.getElementById('signatureName').value.trim();
+      const signatureDate = document.getElementById('signatureDate').value;
+
+      const mensaje = [
+        '🦋 *NUEVA INSCRIPCIÓN - MINI CLUB*',
+        'Un pequeño espacio, grandes aventuras.',
+        '',
+        '*1. DATOS DEL NIÑO O NIÑA*',
+        `• Nombre completo: ${childName}`,
+        `• Fecha de nacimiento: ${birthDate}`,
+        `• Edad: ${age} años`,
+        `• Dirección: ${address}`,
+        '',
+        '*2. DATOS DEL PADRE, MADRE O TUTOR*',
+        `• Nombre completo: ${tutorName}`,
+        `• Cédula: ${tutorId}`,
+        `• Teléfono principal: ${tutorPhone}`,
+        `• Correo electrónico: ${tutorEmail}`,
+        '',
+        '*3. PERSONAS AUTORIZADAS PARA RECOGER*',
+        `• Persona autorizada 1: ${authPerson1}`,
+        `• Persona autorizada 2: ${authPerson2}`,
+        '',
+        '*4. SALUD Y ALIMENTACIÓN*',
+        `• ¿Tiene alergias?: ${hasAllergies}`,
+        `• Detalle de alergias: ${allergiesDetail}`,
+        `• Condición de salud / medicamentos: ${healthCondition}`,
+        `• Alimentos que no debe consumir: ${forbiddenFood}`,
+        '',
+        '*5. SERVICIO SOLICITADO*',
+        `• Días seleccionados: ${serviceDays}`,
+        `• Tiempo de cuidado / Tarifa elegida: ${selectedPlan}`,
+        `• Hora de entrada: ${entryTime}`,
+        `• Hora acordada de salida: ${exitTime}`,
+        '',
+        '*6. PREFERENCIAS Y COMPORTAMIENTO*',
+        `• Actividades favoritas: ${favActivities}`,
+        `• Miedos o incomodidades: ${fears}`,
+        `• Reacción cuando está triste: ${sadReaction}`,
+        '',
+        '*7. AUTORIZACIONES Y DECLARACIÓN*',
+        '• Cuidado durante horario contratado: Aceptado',
+        '• Contactar emergencias si es necesario: Aceptado',
+        `• Uso de fotografías: ${authPhotos}`,
+        '• Política de retrasos (RD$150 c/30 min tras 15 min): Aceptada',
+        `• Firma del responsable: ${signatureName}`,
+        `• Fecha: ${signatureDate}`
+      ].join('\n');
+
+      const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(mensaje)}`;
+
+      manualWhatsappLink.href = whatsappURL;
+      sentConfirmation.classList.add('active');
+
+      window.open(whatsappURL, '_blank');
+    });
+  </script>
+</body>
+</html>
